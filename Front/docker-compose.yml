@@ -1,0 +1,42 @@
+services:
+  # 1. フロントエンド (HTML/CSS/JS) を配信するWebサーバー
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "80:80" # ブラウザから http://localhost でアクセス
+    volumes:
+      # プロジェクトフォルダ全体をNginxの公開ディレクトリにマウント
+      - ./:/usr/share/nginx/html
+    depends_on:
+      - llm-api
+      - gcal-api
+
+  # 2. LLMバックエンドサービス (app.py)
+  llm-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu # CPU版のDockerfileを使用
+    ports:
+      - "5000:5000"
+    volumes:
+      # ホストのモデルフォルダをコンテナ内の/modelsにマウント
+      - ./models:/models
+    environment:
+      # app.pyで読み取る環境変数を設定
+      - MODEL_PATH=/models/japanese-stablelm-instruct-beta-7b.Q8_0.gguf
+      - N_GPU_LAYERS=0 # CPUモードなので0
+    # このコマンドでコンテナ起動時にapp.pyを実行
+    command: python app.py
+
+  # 3. Google Calendar連携バックエンドサービス (calendar_service.py)
+  gcal-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu # こちらはGPU不要なのでCPU版を共用
+    ports:
+      - "5001:5001"
+    volumes:
+      # 認証情報の変更をコンテナ終了後も保持するためにマウント
+      - ./token.json:/app/token.json
+    # このコマンドでコンテナ起動時にcalendar_service.pyを実行
+    command: python calendar_service.py

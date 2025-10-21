@@ -1,0 +1,30 @@
+# ベースイメージとしてPython 3.10の軽量版を使用
+FROM python:3.10-slim
+
+# ★★★★★ ここから追加 ★★★★★
+# C/C++コンパイラやCMakeなど、ビルドに必要なツールをインストール
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    && rm -rf /var/lib/apt/lists/*
+# ★★★★★ ここまで追加 ★★★★★
+
+# 作業ディレクトリを作成し、移動
+WORKDIR /app
+
+# 先に依存関係ファイルをコピーして、キャッシュを有効活用
+COPY requirements.txt .
+
+# requirements.txt を使ってライブラリをインストール
+RUN pip install --no-cache-dir -r requirements.txt
+
+# アプリケーションのソースコードをコピー
+COPY app.py .
+COPY calendar_service.py .
+
+# Google認証情報をコピー
+COPY credentials.json .
+COPY token.json .
+
+# コンテナのポートを公開 (ドキュメント目的)
+EXPOSE 5000 5001

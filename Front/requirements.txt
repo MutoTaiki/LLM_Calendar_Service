@@ -1,0 +1,14 @@
+# Webフレームワーク
+Flask
+Flask-Cors
+
+# LLMライブラリ
+llama-cpp-python
+
+# Google Calendar API
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+
+# その他
+pytz

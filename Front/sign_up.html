@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アカウント作成 | AI Calendar</title>
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* 認証画面共通スタイル */
+    html, body {
+        height: 100%;
+        overflow: hidden;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease-out;
+    }
+    /* .auth-container などのスタイルは sample.css から継承 */
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-header">
+      <h1>アカウント作成</h1>
+      <p>新しいアカウントをセットアップします</p>
+    </div>
+    <form class="auth-form" id="sign-up-form" autocomplete="off">
+      <div>
+        <label for="username">ユーザー名</label>
+        <input class="auth-input" id="username" type="text" required placeholder="例: Yamada Taro" />
+      </div>
+      <div>
+        <label for="email">メールアドレス</label>
+        <input class="auth-input" id="email" type="email" required placeholder="例: user@example.com" />
+      </div>
+      <div>
+        <label for="password">パスワード</label>
+        <input class="auth-input" id="password" type="password" required minlength="8" placeholder="8文字以上で入力" />
+      </div>
+      <button type="submit" class="auth-submit">登録する</button>
+    </form>
+    <div class="auth-footer">
+      <span>既にアカウントをお持ちですか？ </span><a href="sign_in.html">サインイン</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sign-up-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const container = document.querySelector('.auth-container');
+      
+      // フェードアウトと縮小アニメーション
+      container.style.opacity = 0;
+      container.style.transform = 'translateY(20px) scale(0.95)';
+      
+      // アニメーション後にページ遷移
+      setTimeout(() => {
+        // ここで実際の登録処理を呼び出した後、ページ遷移する
+        // 例: window.location.href = "sample.html";
+        // 今回はサンプルとしてサインインページに戻ります
+        window.location.href = "sign_in.html";
+      }, 400);
+    });
+  </script>
+</body>
+</html>

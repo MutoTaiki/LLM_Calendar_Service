@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>サインイン | AI Calendar</title>
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* 認証画面の共通スタイル */
+    html, body {
+        height: 100%;
+        overflow: hidden;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-container {
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+    /* その他の .auth-container 関連のスタイルは sample.css から継承されます */
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-header">
+      <h1>サインイン</h1>
+      <p>アカウント情報を入力してログインしてください。</p>
+    </div>
+    <form class="auth-form" id="sign-in-form" autocomplete="off">
+      <div>
+        <label for="email">メールアドレス</label>
+        <input class="auth-input" id="email" type="email" required placeholder="例：user@example.com" />
+      </div>
+      <div>
+        <label for="password">パスワード</label>
+        <input class="auth-input" id="password" type="password" required />
+      </div>
+      <div class="auth-links">
+        <a href="forgot_password.html">パスワードをお忘れの場合</a>
+      </div>
+      <button type="submit" class="auth-submit">サインイン</button>
+    </form>
+    <div class="auth-footer">
+      <span>アカウントをお持ちでないですか？ </span><a href="sign_up.html">アカウントを作成</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sign-in-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const container = document.querySelector('.auth-container');
+      
+      // 送信時にコンテナをフェードアウトさせ、少し下に移動させるアニメーション
+      container.style.opacity = '0';
+      container.style.transform = 'translateY(15px)';
+      
+      // アニメーションの完了を待ってからページを遷移
+      setTimeout(() => {
+        // 本来はここでバックエンドへの認証リクエストを送信します。
+        // 認証に成功した場合、メインのカレンダー画面へ遷移します。
+        window.location.href = "index.html"; 
+      }, 400); // CSSのtransition時間と合わせる
+    });
+  </script>
+</body>
+</html>
